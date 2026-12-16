@@ -3,7 +3,6 @@
 [English](README.md) · [Українська](README.uk.md)
 
 [![Telegram WebApp](https://img.shields.io/badge/Telegram-WebApp_SDK_v7+-24A1DE?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots/webapps)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
 Набір із 7 Telegram Mini Apps на базі чистих ES-модулів, Web Audio API, Telegram Haptic Feedback, світлої монохромної теми за замовчуванням із перемикачем на темну та двомовного інтерфейсу англійською (`en`) й українською (`uk`).
 
@@ -87,9 +86,3 @@ npx vercel --prod
 2. Надішліть `/mybots` → оберіть бота → **Bot Settings** → **Menu Button** → **Configure menu button**.
 3. Вкажіть HTTPS-адресу вашого Mini App (наприклад, `https://txltedxgod.github.io/tma-portfolio-suite/`).
 4. Задайте текст кнопки (наприклад, `Open App`).
-
----
-
-## Ліцензія
-
-[MIT](LICENSE)
