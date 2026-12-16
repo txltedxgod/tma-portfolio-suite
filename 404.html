@@ -1,16 +1,23 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090c" />
+  <meta name="theme-color" content="#fafafa" />
   <meta name="description" content="Seven premium Telegram Mini Apps in one mobile-first portfolio." />
   <title>TMA Portfolio Suite</title>
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <div class="splash hidden" id="splash" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="splash-inner">
+      <div class="splash-word" id="splash-word"></div>
+      <small class="splash-hint" id="splash-hint">Tap or press Esc to continue</small>
+    </div>
+  </div>
+
   <div class="ambient" aria-hidden="true">
     <canvas id="ambient-canvas"></canvas>
     <span class="noise"></span>
@@ -23,8 +30,10 @@
         <span><b>SEOCRY</b><small>MINI APPS</small></span>
       </a>
       <div class="top-actions">
+        <span class="live-pill"><i></i><span data-i18n="live">LIVE</span></span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">Dark</button>
         <div class="language-switch" role="group" aria-label="Language">
-          <button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="ua">UA</button>
+          <button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UK</button>
         </div>
       </div>
     </header>
@@ -32,18 +41,18 @@
     <main id="app" tabindex="-1"></main>
 
     <nav class="dock" aria-label="Mini apps">
-      <a href="/meditation" data-link data-route="meditation"><span>◌</span><small data-i18n="navMeditation">Дыхание</small></a>
-      <a href="/weather" data-link data-route="weather"><span>☼</span><small data-i18n="navWeather">Погода</small></a>
-      <a href="/crypto" data-link data-route="crypto"><span>◇</span><small data-i18n="navCrypto">Крипто</small></a>
-      <a href="/language" data-link data-route="language"><span>文</span><small data-i18n="navLanguage">Слова</small></a>
-      <a href="/real-estate" data-link data-route="real-estate"><span>⌂</span><small data-i18n="navEstate">Недвижимость</small></a>
-      <a href="/quiz" data-link data-route="quiz"><span>◎</span><small data-i18n="navQuiz">Квиз</small></a>
+      <a href="/meditation" data-link data-route="meditation"><span>◌</span><small data-i18n="navMeditation">Breathe</small></a>
+      <a href="/weather" data-link data-route="weather"><span>☼</span><small data-i18n="navWeather">Weather</small></a>
+      <a href="/crypto" data-link data-route="crypto"><span>◇</span><small data-i18n="navCrypto">Crypto</small></a>
+      <a href="/language" data-link data-route="language"><span>文</span><small data-i18n="navLanguage">Words</small></a>
+      <a href="/real-estate" data-link data-route="real-estate"><span>⌂</span><small data-i18n="navEstate">Property</small></a>
+      <a href="/quiz" data-link data-route="quiz"><span>◎</span><small data-i18n="navQuiz">Quiz</small></a>
       <a href="/p2p" data-link data-route="p2p"><span>⇄</span><small data-i18n="navP2p">P2P</small></a>
     </nav>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>
