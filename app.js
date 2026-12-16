@@ -15,25 +15,12 @@ const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const app = $('#app');
 const modalRoot = $('#modal-root');
 let cleanup = () => {};
-let lang = localStorage.getItem('tma-lang') || tg?.initDataUnsafe?.user?.language_code?.slice(0, 2) || 'ru';
-if (!['ru', 'en', 'ua'].includes(lang)) lang = 'ru';
+let lang = localStorage.getItem('tma-lang') || tg?.initDataUnsafe?.user?.language_code?.slice(0, 2) || 'en';
+if (lang === 'ua') lang = 'uk';
+if (!['en', 'uk'].includes(lang)) { lang = 'en'; localStorage.setItem('tma-lang', 'en'); }
 
 /* ─── Internationalization ─── */
 const I18N = {
-  ru: {
-    live: 'LIVE', liveApi: '● LIVE API', navMeditation: 'Дыхание', navWeather: 'Погода', navCrypto: 'Крипто', navLanguage: 'Слова', navEstate: 'Недвижимость', navQuiz: 'Квиз', navP2p: 'P2P',
-    suite: 'PORTFOLIO SUITE', homeTitle: '7 мини‑аппов. Одна система.', homeSub: 'Коллекция мобильных Telegram‑продуктов с единой темной дизайн‑системой.', explore: 'Открыть приложение', premium: 'PREMIUM',
-    meditation: 'Медитация', meditationSub: 'Дышите глубже. Возвращайтесь к себе.', weather: 'Погода', weatherSub: 'Чистый прогноз без визуального шума.', crypto: 'Crypto Tracker', cryptoSub: 'Рынок, конвертер и портфель в одном экране.', language: 'Language Teacher', languageSub: 'Учите слова короткими ежедневными сессиями.', estate: 'Недвижимость', estateSub: 'Премиальные объекты и запись на просмотр.', quiz: 'Интерактивный квиз', quizSub: '15 секунд. Четыре варианта. Один ответ.', p2p: 'P2P Swap', p2pSub: 'Быстрые сделки с понятным escrow‑сценарием.',
-    techniques: 'Техники', sounds: 'Фоновые звуки', sessions: 'Сессии', minutes: 'Минуты', streak: 'Стрик', start: 'Начать', pause: 'Пауза', reset: 'Сбросить', breatheIn: 'Вдох', hold: 'Задержка', breatheOut: 'Выдох', ready: 'Готовы?', volume: 'Громкость', rain: 'Дождь', fire: 'Костёр', forest: 'Лес', ocean: 'Ночной океан',
-    cityPlaceholder: 'Найти город...', feels: 'Ощущается', humidity: 'Влажность', wind: 'Ветер', sunrise: 'Рассвет', sunset: 'Закат', hourly: '24 часа', week: '7 дней', demoData: 'Офлайн‑прогноз',
-    markets: 'Рынок', updated: 'Обновляется в реальном времени', converter: 'Конвертер', portfolio: 'Портфель', amount: 'Сумма', total: 'Всего',
-    flashcards: 'Карточки', learn: 'Учу', know: 'Знаю', dailyGoal: 'Цель дня', learned: 'Изучено', test: 'Мини‑тест дня', choose: 'Выберите правильный перевод', pronounce: 'Произношение', goalReached: 'Дневная цель достигнута! Отличный результат.',
-    filters: 'Фильтры', rent: 'Аренда', buy: 'Покупка', all: 'Все', bedrooms: 'Спальни', anyPrice: 'Любая цена', viewing: 'Записаться на просмотр', perMonth: '/ месяц', sent: 'Заявка отправлена в Telegram',
-    mortgageCalc: 'Ипотечный калькулятор', downPayment: 'Первый взнос', interestRate: 'Ставка', loanTerm: 'Срок', monthlyPay: 'Платёж в месяц', estYield: 'Доходность от аренды', years: 'лет',
-    question: 'Вопрос', score: 'Счёт', again: 'Пройти заново', next: 'Далее', accuracy: 'Точность', timeUp: 'Время вышло',
-    buyCrypto: 'Купить', sellCrypto: 'Продать', payment: 'Оплата', merchant: 'Мерчант', available: 'Доступно', limits: 'Лимиты', price: 'Цена', trade: 'Сделка', escrow: 'Безопасная сделка', order: 'Ордер', pay: 'Оплата', release: 'Получение', continue: 'Продолжить', confirm: 'Подтвердить сделку', protected: 'Активы защищены escrow до подтверждения оплаты.',
-    walletBalance: 'Баланс кошелька', faucet: '+ Кран (+200 USDT)', faucetAdded: '+200 USDT зачислено на ваш баланс!', escrowReleased: 'Сделка завершена! 1,000 USDT зачислены на баланс.', verifyingTx: 'Проверка транзакции в блокчейне...', copyIban: 'Скопировать реквизиты', copied: 'Реквизиты скопированы!'
-  },
   en: {
     live: 'LIVE', liveApi: '● LIVE API', navMeditation: 'Breathe', navWeather: 'Weather', navCrypto: 'Crypto', navLanguage: 'Words', navEstate: 'Property', navQuiz: 'Quiz', navP2p: 'P2P',
     suite: 'PORTFOLIO SUITE', homeTitle: '7 mini apps. One system.', homeSub: 'A mobile Telegram product collection with a unified dark design system.', explore: 'Open app', premium: 'PREMIUM',
@@ -48,7 +35,7 @@ const I18N = {
     buyCrypto: 'Buy', sellCrypto: 'Sell', payment: 'Payment', merchant: 'Merchant', available: 'Available', limits: 'Limits', price: 'Price', trade: 'Trade', escrow: 'Secure trade', order: 'Order', pay: 'Payment', release: 'Release', continue: 'Continue', confirm: 'Confirm trade', protected: 'Assets stay in escrow until payment is confirmed.',
     walletBalance: 'Wallet balance', faucet: '+ Faucet (+200 USDT)', faucetAdded: '+200 USDT credited to your balance!', escrowReleased: 'Trade complete! 1,000 USDT credited to wallet.', verifyingTx: 'Verifying on-chain transaction...', copyIban: 'Copy payment info', copied: 'Payment details copied!'
   },
-  ua: {
+  uk: {
     live: 'LIVE', liveApi: '● LIVE API', navMeditation: 'Дихання', navWeather: 'Погода', navCrypto: 'Крипто', navLanguage: 'Слова', navEstate: 'Нерухомість', navQuiz: 'Квіз', navP2p: 'P2P',
     suite: 'PORTFOLIO SUITE', homeTitle: '7 мініапів. Одна система.', homeSub: 'Колекція мобільних Telegram‑продуктів з єдиною темною дизайн‑системою.', explore: 'Відкрити застосунок', premium: 'PREMIUM',
     meditation: 'Медитація', meditationSub: 'Дихайте глибше. Повертайтеся до себе.', weather: 'Погода', weatherSub: 'Чистий прогноз без візуального шуму.', crypto: 'Crypto Tracker', cryptoSub: 'Ринок, конвертер і портфель на одному екрані.', language: 'Language Teacher', languageSub: 'Вивчайте слова короткими щоденними сесіями.', estate: 'Нерухомість', estateSub: 'Преміальні об’єкти та запис на перегляд.', quiz: 'Інтерактивний квіз', quizSub: '15 секунд. Чотири варіанти. Одна відповідь.', p2p: 'P2P Swap', p2pSub: 'Швидкі угоди зі зрозумілим escrow‑сценарієм.',
@@ -67,7 +54,7 @@ const I18N = {
 const t = key => I18N[lang]?.[key] ?? I18N.en[key] ?? key;
 const haptic = (type = 'light') => { try { tg?.HapticFeedback?.impactOccurred?.(type); } catch {} };
 const notify = (type = 'success') => { try { tg?.HapticFeedback?.notificationOccurred?.(type); } catch {} };
-const fmt = n => new Intl.NumberFormat(lang === 'ua' ? 'uk-UA' : lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 2 }).format(n);
+const fmt = n => new Intl.NumberFormat(lang === 'uk' ? 'uk-UA' : 'en-US', { maximumFractionDigits: 2 }).format(n);
 
 function toast(message) {
   const el = $('#toast');

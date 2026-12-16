@@ -1,19 +1,13 @@
-# SEOCRY · Telegram Mini Apps (TMA) Portfolio Suite
+# TMA Portfolio Suite
 
-<div align="center">
+[English](README.md) · [Українська](README.uk.md)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-ffffff?style=for-the-badge&logo=github&logoColor=09090b)](https://txltedxgod.github.io/tma-portfolio-suite/)
-[![Telegram WebApp](https://img.shields.io/badge/Telegram-WebApp_SDK_v7+-24A1DE?style=for-the-badge&logo=telegram&logoColor=white)](https://core.telegram.org/bots/webapps)
-[![aiogram 3.x](https://img.shields.io/badge/Backend-aiogram_3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/aiogram/aiogram)
-[![Web3 Payments](https://img.shields.io/badge/Crypto-CryptoBot_·_xRocket_·_Stars-F59E0B?style=for-the-badge&logo=bitcoin&logoColor=white)](https://t.me/CryptoBot)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
+[![Telegram WebApp](https://img.shields.io/badge/Telegram-WebApp_SDK_v7+-24A1DE?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots/webapps)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
-### 💎 Production-Grade Telegram Mini Apps (TMA) Suite
-**7 Complete WebApps · Web Audio API · Haptic Feedback Engine · Universal Router · Multilingual RU/EN/UA**
+A suite of 7 Telegram Mini Apps built with vanilla ES modules, Web Audio API, Telegram Haptic Feedback, and bilingual English (`en`) / Ukrainian (`uk`) support.
 
-[👉 **EXPLORE LIVE INTERACTIVE DEMO** 👈](https://txltedxgod.github.io/tma-portfolio-suite/)
-
-</div>
+Portfolio: [prosefy.me](https://prosefy.me/)
 
 ---
 
@@ -76,7 +70,7 @@ This suite is architected for instant plug-and-play integration with Telegram's 
   - Native theme synchronization (`setHeaderColor`, `setBackgroundColor`).
 - **Universal Routing**: Supports standard pathname routing (`/meditation`), GitHub Pages subpaths (`/tma-portfolio-suite/?app=meditation`), and hash routing (`/#/meditation`).
 - **Zero Heavy Runtime Dependencies**: Ultra-fast vanilla ES modules ensuring instant <100ms load times on 3G/4G mobile networks.
-- **Multilingual Engine**: Native RU / EN / UA switching with immediate DOM synchronization and `localStorage` persistence.
+- **Multilingual Engine**: English (`en`, default) and Ukrainian (`uk`) switching with immediate DOM synchronization and `localStorage` persistence.
 
 ---
 
